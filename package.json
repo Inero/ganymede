@@ -1,0 +1,12 @@
+{
+  "name": "ganymede",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "bun check"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

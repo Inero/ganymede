@@ -5,12 +5,16 @@
   "private": true,
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "dev": "cargo run --manifest-path host/Cargo.toml & vite .",
+    "dev": "vite & cargo run --manifest-path host/Cargo.toml --locked",
     "dev:ts": "vite",
-    "dev:host": "cargo run --manifest-path host/Cargo.toml"
+    "dev:host": "cargo run --manifest-path host/Cargo.toml --locked",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort"
   },
   "devDependencies": {
     "@types/node": "26.6.11",
+    "concurrently": "10.1.0",
+    "rolldown": "1.3.4",
     "typescript": "7.0.2",
     "vite": "8.4.1"
   }

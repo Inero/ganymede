@@ -3,5 +3,18 @@ name = "host"
 version = "0.1.0"
 edition = "2024"
 
+[features]
+default = ["desktop"]
+desktop = ["dep:gpui", "dep:futures-channel"]
+
 [dependencies]
-gpui = "0.2.2"
+futures-channel = { version = "0.3", optional = true }
+gpui = { version = "0.2.2", optional = true }
+ureq = { version = "3.6.0", default-features = false, features = ["native-tls"] }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+
+[build-dependencies]
+cmake = "0.1"

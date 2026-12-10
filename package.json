@@ -1,17 +1,29 @@
 {
   "name": "ganymede",
-  "module": "index.ts",
-  "type": "module",
   "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "dev": "cargo run --manifest-path host/Cargo.toml & vite .",
-    "dev:ts": "vite",
-    "dev:host": "cargo run --manifest-path host/Cargo.toml"
+    "dev": "turbo run dev --filter=@ganymede/playground",
+    "build": "turbo run build build:rust",
+    "check": "turbo run typecheck check:rust",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test test:rust",
+    "lint": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "format": "cargo fmt --all",
+    "format:check": "cargo fmt --all -- --check",
+    "dev:host": "cargo run -p ganymede-playground --locked",
+    "build:rust": "cargo build --workspace --locked",
+    "check:rust": "cargo check --workspace --all-targets --locked",
+    "test:rust": "cargo test --workspace --locked"
   },
   "devDependencies": {
-    "@types/node": "26.6.11",
+    "turbo": "2.11.14",
     "typescript": "7.0.2",
-    "vite": "8.4.1"
+    "@types/node": "26.6.11"
   }
 }

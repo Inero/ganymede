@@ -1,0 +1,10 @@
+[package]
+name = "ganymede-hermes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Hermes JavaScript runtime integration for Ganymede"
+repository = "https://github.com/Inero/ganymede"
+readme = "README.md"
+
+[dependencies]

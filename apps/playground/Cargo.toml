@@ -1,0 +1,13 @@
+[package]
+name = "ganymede-playground"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "ganymede-playground"
+path = "platforms/main.rs"
+
+[dependencies]
+ganymede = { path = "../../crates/core" }

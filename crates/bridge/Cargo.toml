@@ -1,0 +1,10 @@
+[package]
+name = "ganymede-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "JavaScript-to-native bridge for Ganymede"
+repository = "https://github.com/Inero/ganymede"
+readme = "README.md"
+
+[dependencies]

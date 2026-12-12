@@ -1,0 +1,5 @@
+If:
+  PathMatch: src/.*\.h
+CompileFlags:
+  Remove: [-x]
+  Add: [-xc++]

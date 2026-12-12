@@ -10,7 +10,7 @@ JavaScript bundle separately; the native runtime bridge is future work.
 apps/playground/       Native executable, Vite config, and JavaScript entry
   platforms/main.rs    Shared native executable entry point
 crates/core/           ganymede: public entry crate and GPUI startup
-crates/hermes/         Hermes runtime integration scaffold
+crates/hermes/         Embedded Hermes JavaScript runtime
 crates/bridge/         JavaScript-to-native bridge scaffold
 crates/mac/            macOS platform scaffold
 crates/win/            Windows platform scaffold
@@ -25,9 +25,11 @@ turbo.json            Task orchestration (Turborepo)
 ```
 
 `ganymede-hermes` and `ganymede-bridge` are available through `ganymede::hermes`
-and `ganymede::bridge`. The platform scaffolds are exposed as `ganymede::mac`,
+and `ganymede::bridge`. Hermes can evaluate JavaScript from Rust; see
+[`crates/hermes/README.md`](crates/hermes/README.md) for usage and build prerequisites.
+The platform scaffolds are exposed as `ganymede::mac`,
 `ganymede::win`, or `ganymede::linux` on the corresponding target OS. These crates
-have no runtime or platform implementation yet.
+have no platform implementation yet.
 Each Rust crate declares its own dependencies and versions in its `Cargo.toml`,
 using relative paths for local crates. JS dependencies use `workspace:*`.
 Apps depend on `ganymede` in `crates/core`, which provides `run` and re-exports
@@ -39,8 +41,10 @@ Turbo: Cargo manages its own incremental artifacts under the root `target/`.
 
 ## Development
 
-Install Bun 1.4.5, stable Rust (edition 2024), and, on macOS, Xcode with the Metal
-toolchain. Select Xcode if needed:
+Install Bun 1.4.5, Rust 1.100 or newer (edition 2024), and, on macOS, Xcode with
+the Metal toolchain. GPUI 0.3.0 requires Rust 1.100 or newer. Update an existing
+Rust installation with `rustup update stable`, or `brew upgrade rust` if you
+installed Rust through Homebrew. Select Xcode if needed:
 
 ```sh
 sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
@@ -64,7 +68,7 @@ To run only the native executable:
 ```sh
 bun run dev:host
 # or
-cargo run -p ganymede-playground --locked
+cargo run -p ganymede-playground --profile dev --locked
 ```
 
 After editing the Vite plugin, rebuild it with
@@ -74,7 +78,7 @@ After editing the Vite plugin, rebuild it with
 
 ```sh
 bun run build         # JS and Rust builds (JS currently requires hermesc)
-bun run build:rust    # Native workspace only
+bun run build:rust    # Native workspace only, using the release profile
 bun run check         # TypeScript and Cargo checks
 bun run test:rust     # Cargo tests
 # bun run test also runs JS tests; none are currently present.
@@ -84,4 +88,6 @@ bun run format:check  # Rust formatting
 
 The Vite build produces a JavaScript bundle and currently requests Hermes
 bytecode, which requires `hermesc` on PATH. The Vite plugin is being left as-is.
-The Rust build produces the native executable.
+The Rust build produces the native executable under `target/release/`.
+`dev:host` uses the `dev` profile. Both profiles are configured in the root
+`Cargo.toml`; Cargo ignores profile settings in workspace member manifests.

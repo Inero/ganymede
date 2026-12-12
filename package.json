@@ -16,8 +16,8 @@
     "lint": "cargo clippy --workspace --all-targets --locked -- -D warnings",
     "format": "cargo fmt --all",
     "format:check": "cargo fmt --all -- --check",
-    "dev:host": "cargo run -p ganymede-playground --locked",
-    "build:rust": "cargo build --workspace --locked",
+    "dev:host": "cargo run -p ganymede-playground --profile dev --locked",
+    "build:rust": "cargo build --workspace --release --locked",
     "check:rust": "cargo check --workspace --all-targets --locked",
     "test:rust": "cargo test --workspace --locked"
   },

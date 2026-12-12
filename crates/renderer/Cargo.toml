@@ -2,10 +2,11 @@
 name = "ganymede-renderer"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 description = "GPUI rendering primitives for Ganymede"
 repository = "https://github.com/Inero/ganymede"
 readme = "README.md"
 
 [dependencies]
-gpui = "=0.2.2"
+gpui = "=0.3.0"

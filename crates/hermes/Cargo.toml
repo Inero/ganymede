@@ -8,3 +8,10 @@ repository = "https://github.com/Inero/ganymede"
 readme = "README.md"
 
 [dependencies]
+futures-channel = "0.3"
+
+[dev-dependencies]
+futures-lite = "2"
+
+[build-dependencies]
+cmake = "0.1.58"

@@ -36,3 +36,6 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 # monorepo task cache and Rust build output
 .turbo
 target/
+
+# Generated C++ editor configuration (contains local build paths).
+crates/hermes/compile_commands.json

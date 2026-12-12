@@ -2,6 +2,7 @@
 name = "ganymede"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 description = "Public entry point for the Ganymede GPUI desktop framework"
 repository = "https://github.com/Inero/ganymede"
@@ -9,6 +10,7 @@ readme = "README.md"
 
 [dependencies]
 ganymede-bridge = { version = "0.1.0", path = "../bridge" }
-gpui = "=0.2.2"
+gpui = "=0.3.0"
+gpui_platform = { version = "=0.3.0", features = ["font-kit", "wayland", "x11"] }
 ganymede-hermes = { version = "0.1.0", path = "../hermes" }
 ganymede-renderer = { version = "0.1.0", path = "../renderer" }
